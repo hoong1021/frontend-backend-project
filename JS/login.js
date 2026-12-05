@@ -12,8 +12,14 @@ async function login(username, password) {
       body: form
     })
 
+    if (!response.ok) {
+      const error = await response.json()
+      throw new Error(error.detail)
+    }
+    
     const accessToken = await response.json()
     console.log(accessToken)
+    
     localStorage.setItem('accessToken', JSON.stringify(accessToken))
     location.href = '../HTML/home.html'
 
