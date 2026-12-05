@@ -36,25 +36,21 @@ if (!accessToken) {
 render(accessToken)
 
 
-
-
-async function saveTask(task) {
+async function saveTask(task, { access_token, }) {
   try {
     const response = await fetch(`${API_BASE_URL}/save`, {
       method: 'post',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${access_token}`
       },
       body: JSON.stringify(task)
-
     })
-
+    
   } catch (err) {
     console.log(err)
   }
 }
-
-
 
 // dashboard 
 const menu = document.querySelector('.menu')
@@ -125,7 +121,8 @@ saveButton.addEventListener('click', () => {
   taskTitle.value = ''
   taskDescription.value = ''
 
-  saveTask(task)
+  console.log(accessToken)
+  saveTask(task, accessToken)
 })
 
 
