@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link rel="stylesheet" href="../CSS/home.css">
+</head>
+
+<body>
+  <div class="sidebar">
+    <div class="profile">
+      <img src="../MULTIMEDIA/login_user.png" alt="user" class="avatar">
+      <h3 class="username"></h3>
+      <p class="email"></p>
+    </div>
+    <ul class="menu">
+      <li><a class="active" href="#">Dashboard</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="#">Vital Task</a></li>
+      <li><a href="#">My Task</a></li>
+      <li><a href="#">Task Categories</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Welcome back</h1>
+    </div>
+
+    <div class="board">
+      <div class="panel todo-panel">
+        <div class="panel-header">
+          <span class="panel-title">To-Do</span>
+          <button class="add-btn">+ Add task</button>
+        </div>
+        <div class="task-list"></div>
+      </div>
+
+      <div class="panel completed-panel">
+        <div class="panel-header">
+          <span class="panel-title">Completed Task</span>
+        </div>
+        <div class="task-list"></div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="taskModal">
+      <div class="modal-box">
+        <h3>Add New Task</h3>
+        <div class="form-group">
+          <label>Task</label>
+          <input class="task-title" type="text" placeholder="Enter task title">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea class="task-description" placeholder="Enter task description"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="button" class="save-btn">Save</button>
+        </div>
+      </div>
+    </div>
+    <script src="../JS/home.js"></script>
+</body>
+
+</html>

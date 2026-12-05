@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f6fa;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: 30px 18px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: #333333;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.username {
+  font-size: 16px;
+  min-height: 20px;
+  margin-bottom: 4px;
+}
+
+.email {
+  font-size: 12px;
+  color: #b0b0b0;
+  min-height: 16px;
+}
+
+.menu {
+  list-style: none;
+}
+
+.menu li {
+  margin-bottom: 12px;
+}
+
+.menu a {
+  display: block;
+  padding: 12px 18px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.menu li a.active {
+  background-color: #ffffff;
+  color: #ff6767;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  background-color: #222222;
+}
+
+.menu li a.active :hover {
+  background-color: #ffffff;
+}
+
+.main {
+  flex: 1;
+  padding: 35px 40px;
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #111111;
+}
+
+.board {
+  display: flex;
+  gap: 25px;
+  align-items: stretch;
+  min-height: 75vh;
+}
+
+.panel {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  color: #ff6767;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.add-btn {
+  background: none;
+  border: none;
+  color: #777777;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  color: #ff6767;
+}
+
+.task-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-card {
+  background-color: #ffffff;
+  border: 1px solid #eceff4;
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.task-card h4 {
+  font-size: 15px;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.task-card p {
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  width: 400px;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h3 {
+  color: #111111;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #ff6767;
+}
+
+.form-group textarea {
+  height: 100px;
+  resize: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  padding: 8px 16px;
+  border: 1px solid #dddddd;
+  background-color: #ffffff;
+  color: #555555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background-color: #e1e1e1;
+}
+
+.save-btn {
+  padding: 8px 16px;
+  border: none;
+  background-color: #ff6767;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background-color: #e55555;
+}
