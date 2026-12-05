@@ -11,7 +11,9 @@ async function render({ access_token, }) {
     })
 
     if (!response.ok) {
-      throw new Error(`Request Fail, ${response.status}`)
+      location.href = '../HTML/login.html'
+      alert('Token expired, please login again')
+
     }
 
     const user = await response.json()
@@ -25,6 +27,12 @@ async function render({ access_token, }) {
 }
 
 const accessToken = JSON.parse(localStorage.getItem('accessToken'))
+if (!accessToken) {
+  location.href = '../HTML/login.html'
+  alert('Please login again')
+  throw new Error('Token Not Found')
+}
+
 render(accessToken)
 
 
