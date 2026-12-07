@@ -27,7 +27,7 @@ class Task(Base):
   user_id: Mapped[int] = mapped_column(Integer, ForeignKey(User.id), nullable=False, comment='UserID')
   title: Mapped[str] = mapped_column(String(255), nullable=False, comment='Title')
   description: Mapped[str] = mapped_column(String(255), nullable=False, comment='Description')
-  created_at: Mapped[datetime] = mapped_column(String(255), nullable=False, default=datetime.now(), comment='CreateTime')
+  created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.now(), comment='CreateTime')
   
   
   

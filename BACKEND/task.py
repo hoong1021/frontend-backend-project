@@ -16,7 +16,13 @@ class NewTask(BaseModel):
     title: str
     description: str
 
-router = APIRouter()
+router = APIRouter(prefix='/task', tags=['task'])
+
+@router.get('/me')
+async def get_user_task(user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_database)]):
+  result = await db.execute(select(Task).where(Task.user_id == user.id))
+  task = result.scalars().all()
+  return task
 
 @router.post('/save')
 async def save_task(task: NewTask, user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_database)]):
@@ -25,4 +31,11 @@ async def save_task(task: NewTask, user: Annotated[User, Depends(get_current_use
     db.add(new_task)
     return {'messages': 'success'}
     
+@router.put('/edit/{user_id}')
+async def edit_user_task():
+  pass
+
+@router.post('/delete/{user_id}')
+async def delete_user_task():
+  pass
   
