@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault()
     const username = document.querySelector('.username')
     const password = document.querySelector('.password')
-    login(username.value, password.value.trim())
+    login(username.value, password.value)
   })
 })
 

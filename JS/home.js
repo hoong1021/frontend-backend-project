@@ -1,6 +1,5 @@
 const API_BASE_URL = 'http://127.0.0.1:8000'
 
-let currentUser = null
 async function render({ access_token, }) {
   try {
     const response = await fetch(`${API_BASE_URL}/user/me`, {
@@ -19,8 +18,61 @@ async function render({ access_token, }) {
     const user = await response.json()
     document.querySelector('.username').textContent = user.username
     document.querySelector('.email').textContent = user.email
-    currentUser = user
 
+  } catch (err) {
+    console.log(err)
+  }
+}
+
+async function getTask({ access_token, }) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/task/me`, {
+      method: 'get',
+      headers: {
+        'Authorization': `Bearer ${access_token}`
+      }
+    })
+
+    task = await response.json()
+    for (let i = 0; i < task.length; i++) {
+      createTask(task[i].title, task[i].description)
+    }
+
+  } catch (err) {
+    console.log(err)
+  }
+
+}
+
+async function saveTask(task, { access_token, }) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/task/save`, {
+      method: 'post',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${access_token}`
+      },
+      body: JSON.stringify(task)
+    })
+
+    if (!response.ok) {
+      alert('An anomaly has been detected, please try again')
+      throw new Error('Fail to save')
+    }
+
+  } catch (err) {
+    console.log(err)
+  }
+}
+
+async function editTask({ access_token, }) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/task/edit${taskID}`, {
+      method: 'put',
+      headers: {
+        'Authorization': `Bearer ${access_token}`
+      }
+    })
   } catch (err) {
     console.log(err)
   }
@@ -34,23 +86,10 @@ if (!accessToken) {
 }
 
 render(accessToken)
+getTask(accessToken)
 
 
-async function saveTask(task, { access_token, }) {
-  try {
-    const response = await fetch(`${API_BASE_URL}/save`, {
-      method: 'post',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${access_token}`
-      },
-      body: JSON.stringify(task)
-    })
-    
-  } catch (err) {
-    console.log(err)
-  }
-}
+
 
 // dashboard 
 const menu = document.querySelector('.menu')
@@ -66,6 +105,50 @@ const modal = document.querySelector('.modal-overlay')
 const taskTitle = document.querySelector('.task-title')
 const taskDescription = document.querySelector('.task-description')
 
+
+function createTask(title, description) {
+
+  const taskList = document.querySelector('.task-list')
+
+  const card = document.createElement('div')
+  card.classList.add('task-card')
+
+  const cardHeader = document.createElement('div')
+  cardHeader.classList.add('task-card-header')
+
+  const taskTitle = document.createElement('h4')
+  taskTitle.textContent = title
+
+  const cardAction = document.createElement('div')
+  cardAction.classList.add('task-actions')
+
+  const editBtn = document.createElement('button')
+  editBtn.classList.add('edit-btn')
+  editBtn.textContent = 'Edit'
+
+  const deleteBtn = document.createElement('button')
+  deleteBtn.classList.add('del-btn')
+  deleteBtn.textContent = 'Del'
+
+  const taskDescription = document.createElement('p')
+  taskDescription.textContent = description
+
+
+
+  cardAction.appendChild(editBtn)
+  cardAction.appendChild(deleteBtn)
+
+  cardHeader.appendChild(taskTitle)
+  cardHeader.appendChild(cardAction)
+
+  card.appendChild(cardHeader)
+  card.appendChild(taskDescription)
+
+  taskList.appendChild(card)
+}
+
+
+
 //add task button
 const addButton = document.querySelector('.add-btn')
 addButton.addEventListener('click', () => {
@@ -74,7 +157,6 @@ addButton.addEventListener('click', () => {
     taskTitle.focus()
   }, 10)
 })
-
 
 //cancel button
 const cancelButton = document.querySelector('.cancel-btn')
@@ -94,36 +176,24 @@ saveButton.addEventListener('click', () => {
     alert('Please enter task title')
     return
   }
-  modal.classList.remove('show')
-
-  const taskList = document.querySelector('.task-list')
-
-  const card = document.createElement('div')
-  card.classList.add('task-card')
-
-  const title = document.createElement('h4')
-  title.textContent = taskTitle.value
-
-  const description = document.createElement('p')
-  description.textContent = taskDescription.value
-
-  card.appendChild(title)
-  card.appendChild(description)
-
-  taskList.appendChild(card)
 
   const task = {
-    username: currentUser.username,
     title: taskTitle.value,
     description: taskDescription.value
   }
 
+  saveTask(task, accessToken)
+
+  modal.classList.remove('show')
+  createTask(taskTitle.value, taskDescription.value)
+
+
   taskTitle.value = ''
   taskDescription.value = ''
 
-  console.log(accessToken)
-  saveTask(task, accessToken)
 })
+
+
 
 
 
